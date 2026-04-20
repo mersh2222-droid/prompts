@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Daily Cash Flow Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Daily Cash Flow &amp; POS Reconciliation</h1>
+    <span id="updated"></span>
+  </header>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Daily sales &amp; variance</h2>
+      <canvas id="dailyChart" height="120"></canvas>
+    </div>
+    <div class="card">
+      <h2>Cash vs card mix</h2>
+      <canvas id="mixChart" height="120"></canvas>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Cashier variance leaderboard</h2>
+    <table id="cashierTable">
+      <thead>
+        <tr>
+          <th>Cashier</th><th>Shifts</th><th>Cash sales</th>
+          <th>Voids</th><th>Refunds</th><th>Total variance</th><th>Avg variance</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Shift reconciliation</h2>
+    <div class="controls">
+      <label>Filter by date:
+        <input type="date" id="dateFilter">
+      </label>
+      <button id="clearFilter" type="button">Clear</button>
+    </div>
+    <table id="shiftTable">
+      <thead>
+        <tr>
+          <th>Date</th><th>Store</th><th>Register</th><th>Cashier</th>
+          <th>Open float</th><th>Cash sales</th><th>Refunds</th>
+          <th>Drops</th><th>Pickups</th>
+          <th>Expected</th><th>Counted</th><th>Variance</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>
